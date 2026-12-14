@@ -90,6 +90,8 @@ body{min-height:100vh}
 .ti:focus-visible{outline:2px solid var(--red);outline-offset:-2px}
 .ti.on{color:#fff;font-weight:700}
 .ti .nm{font-weight:800;font-style:italic;color:#ffffff8f;font-size:14px}
+.ti.no-num{grid-template-columns:minmax(0,1fr);padding-left:20px}
+.ti small{display:none!important}
 .ti.on .nm{color:#ff6b72}
 .ti small{grid-column:2;display:block;font-size:12.5px;font-weight:500;color:#ffd84d;margin-top:2px}
 .tog{flex:none;width:44px;min-height:44px;border:0;background:transparent;color:#ffffffa8;cursor:pointer;display:grid;place-items:center;padding:0}
@@ -6358,7 +6360,7 @@ body.nav-open{overflow:hidden}
 <div class="sq"><input id="q" type="search" autocomplete="off" placeholder="Search everything…" aria-label="Search everything"><kbd>/</kbd></div>
 <nav class="tlist" id="tlist"><div class="tg">Reference</div><div class="trow"><a class="ti" href="#major-terminology"><span>Meaning of Major Terminology</span></a></div><div class="tg">Textbook · 1st STEP</div><div class="trow"><a class="ti" href="#ch1"><span class="nm">1</span><span>Before you get behind the wheel</span></a></div><div class="trow"><a class="ti" href="#ch2"><span class="nm">2</span><span>Observation of traffic signals</span></a></div><div class="trow"><a class="ti" href="#ch3"><span class="nm">3</span><span>Observation of signs and markings</span></a></div><div class="trow"><a class="ti" href="#ch4"><span class="nm">4</span><span>Where vehicles can and cannot drive</span></a></div><div class="trow"><a class="ti" href="#ch5"><span class="nm">5</span><span>Priority for Emergency Vehicles, etc.</span></a></div><div class="trow"><a class="ti" href="#ch6"><span class="nm">6</span><span>Driving through an intersection/railway crossing</span></a></div><div class="trow"><a class="ti" href="#ch7"><span class="nm">7</span><span>Safe Speeds and Distances Between Vehicles</span></a></div><div class="trow"><a class="ti" href="#ch8"><span class="nm">8</span><span>Be on the alert for pedestrians</span></a></div><div class="trow"><a class="ti" href="#ch9"><span class="nm">9</span><span>Safety Checks and Use of Signals and Horn</span></a></div><div class="trow"><a class="ti" href="#ch10"><span class="nm">10</span><span>Changing Lanes, etc.</span></a></div><div class="trow"><a class="ti" href="#ch11"><span class="nm">11</span><span>Overtaking and passing</span></a></div><div class="trow"><a class="ti" href="#ch12"><span class="nm">12</span><span>Passing-by</span></a></div></nav>
 <div class="side-foot"><button id="theme" type="button">Theme: Auto</button><button id="expAll" type="button" aria-label="Expand all section lists">Expand all</button><button id="colAll" type="button" aria-label="Collapse all section lists">Collapse</button></div>
-<div class="study-focus"><b>Rules of the road</b>Traffic signals, signs, road markings and safe driving.<br><span>Review each chapter and check your understanding with its exercises.</span></div>
+
 </aside>
 <div class="scrim" id="scrim"></div>
 <nav class="fallback-nav" aria-label="Textbook chapters"><a href="#home">Contents</a><a href="#major-terminology">Major Terminology</a><a href="#ch1">Chapter 1</a><a href="#ch2">Chapter 2</a><a href="#ch3">Chapter 3</a><a href="#ch4">Chapter 4</a><a href="#ch5">Chapter 5</a><a href="#ch6">Chapter 6</a><a href="#ch7">Chapter 7</a><a href="#ch8">Chapter 8</a><a href="#ch9">Chapter 9</a><a href="#ch10">Chapter 10</a><a href="#ch11">Chapter 11</a><a href="#ch12">Chapter 12</a></nav><main class="book" id="book">
@@ -8122,7 +8124,7 @@ const ORDER=NAV.flatMap(g=>g.items);
 const $=s=>document.querySelector(s);
 const tlist=$('#tlist');
 const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>';
-tlist.innerHTML=NAV.map(g=>`<div class="tg">${g.g}</div>`+g.items.map(it=>`<div class="trow" data-row="${it.id}"><a class="ti" href="#${it.id}" data-t="${it.id}"><span class="nm">${it.n||''}</span><span>${it.t}${it.note?`<small>${it.note}</small>`:''}</span></a>`
+tlist.innerHTML=NAV.map(g=>`<div class="tg">${g.g}</div>`+g.items.map(it=>`<div class="trow" data-row="${it.id}"><a class="ti${it.n?'':' no-num'}" href="#${it.id}" data-t="${it.id}">${it.n?`<span class="nm">${it.n}</span>`:''}<span>${it.t}</span></a>`
  +(it.subs?`<button class="tog" type="button" aria-expanded="false" aria-controls="subs-${it.id}" aria-label="Show sections: ${ce(it.t)}">${CHEV}</button>`:'')+`</div>`
  +(it.subs?`<div class="subs" id="subs-${it.id}" hidden>${it.subs.map(([a,t,p])=>`<a href="#${a}" data-s="${a}"><span>${t}</span>${p?`<span class="sp">p.${p}</span>`:''}</a>`).join('')}</div>`:'')).join('')).join('');
 
